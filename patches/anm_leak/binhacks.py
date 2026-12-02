@@ -74,9 +74,13 @@ def add_main_binhacks(game, thc: binhack_helper.ThcrapGen, defs):
     if game == 'th15':   hook_dealloc(0x44c97c, vm_reg='esi', expected='e86f3a0400')
     elif game == 'th16':   hook_dealloc(0x43b941, vm_reg='esi', expected='e899900300')
     elif game == 'th165':  hook_dealloc(0x438c31, vm_reg='esi', expected='e8871b0400')
-    elif game == 'th17':   hook_dealloc(0x476083, vm_reg='esi', expected='e8f8510000')
+    elif game == 'th17':
+        hook_dealloc(0x476083, vm_reg='esi', expected='e8f8510000')
+        hook_dealloc(0x472fb5, vm_reg='esi', expected='e8c6820000', name='dealloc-in-destructor')
     # elif game == 'th18.v0.02a': hook_dealloc(0x47f0c3, vm_reg='esi', expected='e8b9570000')
-    elif game == 'th18.v1.00a':   hook_dealloc(0x488753, vm_reg='esi', expected='e849550000')
+    elif game == 'th18.v1.00a':
+        hook_dealloc(0x488753, vm_reg='esi', expected='e849550000')
+        hook_dealloc(0x485065, vm_reg='esi', expected='e8378c0000', name='dealloc-in-destructor')
     else:
         assert False, game
 
